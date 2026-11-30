@@ -90,7 +90,8 @@ abstract class Plugin
             register_uninstall_hook(Helpers::getProp('pluginFile'), [get_called_class(), 'uninstall']);
         }
 
-        Helpers::ajaxAction($this, 'bpDismissNotice');
+        // logged-in admins only: no nopriv handler
+        add_action('wp_ajax_bpDismissNotice', [$this, 'bpDismissNotice']);
 
         if (is_admin()) {
             add_action('init', function (): void {
@@ -104,6 +105,12 @@ abstract class Plugin
      */
     public function bpDismissNotice(): void
     {
+        // the same nonce action in every PluginHero copy: whichever copy's handler
+        // runs first answers the request
+        if (!current_user_can('manage_options') || !check_ajax_referer('bp_dismiss_notice', false, false)) {
+            wp_die();
+        }
+
         if (isset($_POST['id'])) {
             $dismissed = get_option('beycanpress_dismissed_notices', []);
             $dismissed[] = sanitize_text_field(wp_unslash($_POST['id']));
