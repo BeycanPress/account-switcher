@@ -19,7 +19,19 @@ class Loader extends Plugin
             'pluginKey' => 'account-switcher',
             'textDomain' => 'account-switcher',
             'settingKey' => 'accountSwitcherSettings',
-            'pluginVersion' => '1.0.0'
+            'pluginVersion' => '1.0.0',
+            // the icons of the modal view
+            'allowedHtml' => [
+                'svg' => ['color' => true],
+                'polyline' => [
+                    'points' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true,
+                    'stroke-linecap' => true, 'stroke-linejoin' => true,
+                ],
+                'line' => [
+                    'x1' => true, 'x2' => true, 'y1' => true, 'y2' => true, 'fill' => true, 'stroke' => true,
+                    'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true,
+                ],
+            ],
         ]);
 
         new Hooks();
